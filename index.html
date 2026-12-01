@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Neoficiálna kalkulačka bodov na zápočet z Operačných systémov, 2026/2027.">
+  <title>Kalkulačka zápočtu z OS</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Kalkulačka zápočtu z OS</h1>
+    <p>Operačné systémy, denné štúdium 2026/2027. Prázdne políčka sa počítajú ako 0.</p>
+  </header>
+
+  <main>
+    <form id="form" novalidate autocomplete="off">
+      <section>
+        <h2>Zápočtovky</h2>
+        <p class="hint">Zadaj svoje body a maximum testu. Ak poznáš len percentá, ako maximum zadaj 100. Po oprave zadaj výsledok posledného pokusu.</p>
+        <div id="tests"></div>
+      </section>
+
+      <section>
+        <h2>Zadania</h2>
+        <div id="assignments"></div>
+      </section>
+
+      <section>
+        <h2>Ďalšie body</h2>
+        <div id="extras"></div>
+        <label class="check">
+          <input type="checkbox" id="quizzesInLimit" checked>
+          <span>Počítať bleskovky do limitu bonusov
+            <small>Pravidlá to neuvádzajú jednoznačne. Zaškrtnutá možnosť je opatrnejšia.</small>
+          </span>
+        </label>
+      </section>
+
+      <section>
+        <h2>Povinné podmienky</h2>
+        <label class="check"><input type="checkbox" id="reqQuizzes"><span>Mám aspoň 5 bleskoviek</span></label>
+        <label class="check"><input type="checkbox" id="reqCopymaster"><span>Mám odovzdaný funkčný COPYMASTER</span></label>
+        <label class="check"><input type="checkbox" id="reqIpc"><span>Mám odovzdané funkčné IPC aj s dokumentáciou</span></label>
+      </section>
+
+      <button type="button" id="clear">Vymazať všetko</button>
+    </form>
+
+    <aside id="result" aria-labelledby="result-title">
+      <h2 id="result-title">Výsledok</h2>
+      <div role="status">
+        <p id="grade" class="grade"></p>
+        <p class="score"><span id="total">0</span> <small>bodov spolu</small></p>
+        <p class="mais"><span id="mais">0</span> zo 40 v MAISe</p>
+        <p id="verdict"></p>
+        <p id="missing" class="hint"></p>
+      </div>
+      <dl id="breakdown"></dl>
+      <h3>Koľko treba zo zápočtovky</h3>
+      <p class="hint">Na viac ako 20 alebo aspoň 21 bodov v MAISe, ak sa ostatné zadané body nezmenia.</p>
+      <div id="required"></div>
+    </aside>
+  </main>
+
+  <footer>
+    <h2>Ako sa to počíta</h2>
+    <ul>
+      <li>Percentá z každej zápočtovky sa prepočítajú na 30 bodov. Pravidlá presný prepočet neopisujú, preto si ho over u cvičiaceho.</li>
+      <li>Ak je niektorá zápočtovka pod 20 z 30 bodov, započíta sa najviac (Z1 + Z2) / 2 bonusových bodov.</li>
+      <li>Súčet sa vynásobí 0,4. Do MAISu ide najviac 40 bodov a tretina bodov nad 40 sa pripočíta ku skúške.</li>
+      <li>Podľa <a href="https://ugv.fberg.tuke.sk/wp-content/uploads/2021/11/Studijny_poriadok_TUKE_regMSSRw.pdf">študijného poriadku TUKE</a> (§ 16 ods. 5, súbor nahraný v roku 2021) treba na zápočet viac ako polovicu, teda viac ako 20 zo 40. Či stačí menej ako 21, si over u cvičiaceho.</li>
+      <li>Pretesty a samostatné úlohy zadaj len vtedy, ak boli hotové do určeného termínu.</li>
+    </ul>
+    <p>Neoficiálna pomôcka, rozhoduje cvičiaci. Zadané body ostávajú len v tvojom prehliadači.</p>
+  </footer>
+
+  <script src="calc.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
