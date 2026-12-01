@@ -68,6 +68,9 @@ section .hint { margin-top: 4px; }
 }
 .name output { display: block; color: var(--accent); font-size: .875rem; }
 .pair { display: flex; align-items: center; gap: 8px; }
+#tests .pair { align-items: flex-end; }
+#tests .pair > span { line-height: 44px; }
+.stack { display: grid; gap: 4px; }
 .max { width: 44px; color: var(--muted); }
 input[type="text"] {
   width: 76px;

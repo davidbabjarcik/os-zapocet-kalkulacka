@@ -30,16 +30,18 @@
   // Zaokrúhľuje nadol, aby sa napríklad 20,996 nezobrazilo ako 21.
   const floored = (n) => number(Math.floor(n * 100 + 1e-6) / 100);
 
-  const testInput = (id, label, errorId) =>
-    `<input id="${id}" type="text" inputmode="decimal" aria-label="${label}" aria-describedby="${errorId}">`;
+  const testInput = (id, caption, label, errorId) => `
+    <label class="stack"><small>${caption}</small>
+      <input id="${id}" type="text" inputmode="decimal" aria-label="${label}" aria-describedby="${errorId}">
+    </label>`;
 
   $("tests").innerHTML = TESTS.map(([id, label]) => `
     <div class="row">
       <span class="name">${label}<output id="${id}Info" for="${id}Points ${id}Max"></output></span>
       <span class="pair">
-        ${testInput(`${id}Points`, `${label}: získané body`, `${id}Error`)}
+        ${testInput(`${id}Points`, "Moje body", `${label}: moje body`, `${id}Error`)}
         <span>z</span>
-        ${testInput(`${id}Max`, `${label}: maximum testu`, `${id}Error`)}
+        ${testInput(`${id}Max`, "Maximum", `${label}: maximum`, `${id}Error`)}
       </span>
       <p class="error" id="${id}Error"></p>
     </div>`).join("");
