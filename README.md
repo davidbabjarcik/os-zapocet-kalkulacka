@@ -4,7 +4,7 @@ Neoficiálna kalkulačka bodov na zápočet z Operačných systémov (denné št
 
 **Otvoriť kalkulačku: https://davidbabjarcik.github.io/os-zapocet-kalkulacka/**
 
-Zadáš body a maximum každej zápočtovky, napríklad 12 z 25. Kalkulačka ich prepočíta na percentá a na body z 30, pripočíta ostatné aktivity a ukáže:
+Pri každej zápočtovke zadáš buď body a maximum (napríklad 12 z 25), alebo percentá. Kalkulačka výsledok prepočíta na body z 30, pripočíta ostatné aktivity a ukáže:
 
 - celkový počet bodov a či je to **dobre** alebo **zle**,
 - výsledok v MAISe,

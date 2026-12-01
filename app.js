@@ -18,7 +18,10 @@
     ],
   };
   const TESTS = [["z1", "Zápočtovka 1"], ["z2", "Zápočtovka 2"]];
-  const CHECKS = ["quizzesInLimit", "reqQuizzes", "reqCopymaster", "reqIpc"];
+  const CHECKS = [
+    "quizzesInLimit", "reqQuizzes", "reqCopymaster", "reqIpc",
+    "z1ModePoints", "z1ModePercent", "z2ModePoints", "z2ModePercent",
+  ];
 
   const GRADES = {
     yes: ["Dobre", "Bodovo by to na zápočet malo stačiť."],
@@ -35,16 +38,30 @@
       <input id="${id}" type="text" inputmode="decimal" aria-label="${label}" aria-describedby="${errorId}">
     </label>`;
 
+  const modeInput = (id, suffix, caption, checked) => `
+    <label><input type="radio" name="${id}Mode" id="${id}Mode${suffix}"${checked}><span>${caption}</span></label>`;
+
   $("tests").innerHTML = TESTS.map(([id, label]) => `
-    <div class="row">
-      <span class="name">${label}<output id="${id}Info" for="${id}Points ${id}Max"></output></span>
-      <span class="pair">
-        ${testInput(`${id}Points`, "Moje body", `${label}: moje body`, `${id}Error`)}
-        <span>z</span>
-        ${testInput(`${id}Max`, "Maximum", `${label}: maximum`, `${id}Error`)}
-      </span>
+    <fieldset class="test">
+      <legend>${label}</legend>
+      <div class="test-row">
+        <div class="mode">
+          ${modeInput(id, "Points", "Body", " checked")}
+          ${modeInput(id, "Percent", "Percentá", "")}
+        </div>
+        <div class="pair" id="${id}PointsBox">
+          ${testInput(`${id}Points`, "Moje body", `${label}: moje body`, `${id}Error`)}
+          <span>z</span>
+          ${testInput(`${id}Max`, "Maximum", `${label}: maximum`, `${id}Error`)}
+        </div>
+        <div class="pair" id="${id}PercentBox" hidden>
+          ${testInput(`${id}Percent`, "Výsledok", `${label}: výsledok v percentách`, `${id}Error`)}
+          <span>%</span>
+        </div>
+      </div>
+      <output id="${id}Info" for="${id}Points ${id}Max ${id}Percent"></output>
       <p class="error" id="${id}Error"></p>
-    </div>`).join("");
+    </fieldset>`).join("");
 
   for (const [container, fields] of Object.entries(FIELDS)) {
     $(container).innerHTML = fields.map(([id, label]) => `
@@ -73,14 +90,19 @@
   }
 
   function readTest(id) {
-    const points = read(`${id}Points`);
-    const max = read(`${id}Max`);
+    const byPercent = $(`${id}ModePercent`).checked;
+    $(`${id}PointsBox`).hidden = byPercent;
+    $(`${id}PercentBox`).hidden = !byPercent;
+
+    const points = read(byPercent ? `${id}Percent` : `${id}Points`);
+    const max = byPercent ? 100 : read(`${id}Max`);
     let error = "";
     if (Number.isNaN(points) || Number.isNaN(max)) error = "Zadaj nezáporné číslo.";
+    else if (byPercent && points > 100) error = "Zadaj najviac 100 %.";
     else if (max === 0) error = "Maximum musí byť väčšie ako 0.";
     else if (points !== null && max === null) error = "Doplň maximum testu.";
     else if (points !== null && points > max) error = "Body nemôžu byť vyššie ako maximum.";
-    showError(id, [`${id}Points`, `${id}Max`], error);
+    showError(id, [`${id}Points`, `${id}Max`, `${id}Percent`], error);
 
     const percent = !error && points !== null ? Calc.toPercent(points, max) : null;
     $(`${id}Info`).textContent = percent === null
@@ -176,7 +198,9 @@
     if (!$("reqCopymaster").checked) missing.push("funkčný COPYMASTER");
     if (!$("reqIpc").checked) missing.push("funkčné IPC s dokumentáciou");
 
-    if (textInputs.every((el) => el.value.trim() === "")) {
+    const empty = tests.z1.percent === null && tests.z2.percent === null
+      && Object.values(FIELDS).flat().every(([id]) => read(id) === null);
+    if (empty) {
       setGrade("empty", "Zadaj body", "Potom sa ukáže, či je výsledok dobrý alebo zlý.", []);
     } else {
       const kind = Calc.verdict(r.mais);
